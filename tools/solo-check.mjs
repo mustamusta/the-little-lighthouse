@@ -1,0 +1,6 @@
+// Alone with the computer friend: the first two nights, once in each job: node tools/solo-check.mjs (needs serve.mjs on 5240)
+import { start, sleep } from './phones.mjs'; import { mkdtempSync } from 'node:fs'; import { tmpdir } from 'node:os'; import path from 'node:path';
+const b = await start(9750, mkdtempSync(path.join(tmpdir(), 'phones-'))); let bad = 0;
+try { const p = await b.phone('http://localhost:5240/', { w: 390, h: 844, dpr: 1 }); await p.until('!!window.game'); await p.run('document.querySelector("#solo").click()'); const ok = async f => { await p.until(`game.G.phase==='${f}'&&!document.querySelector('#page').hidden&&!document.querySelector('#ok').disabled`, 15000); await sleep(600); await p.run('document.querySelector("#ok").click()'); };
+  for (const n of [1, 2]) { await ok('story'); await p.until("game.G.phase==='sail'&&!game.G.busy", 8000); console.log('night', n, await p.run('game.G.job')); await p.run('game.G.auto=new game.Friend();0'); await p.until("game.G.phase==='home'", 60000); await ok('home'); }
+  await p.until("game.G.phase==='story'&&game.G.trip===2", 8000); await p.run('document.querySelector("#quit").click()'); if (p.logs.length) { bad = 1; console.log(p.logs.slice(0, 4)); } console.log(bad ? 'NOT GOOD' : 'solo good'); } catch (e) { bad = 1; console.log('FAILED', e.message); } finally { await b.stop(); process.exit(bad); }

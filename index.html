@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Little Lighthouse</title>
+<meta name="description" content="A quiet game for two phones. One turns the light, one steers the boat.">
+<meta name="theme-color" content="#2b2560">
+<meta property="og:title" content="The Little Lighthouse">
+<meta property="og:description" content="Someone is lost at sea tonight. You bring the boat, I bring the light.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232b2560'/%3E%3Cpath d='M16 9L32 3v12z' fill='%23ffc96b'/%3E%3Cpath d='M12 12h8l2 17H10z' fill='%23fff1dc'/%3E%3Cpath d='M11.500 16h9l.5 5h-10z' fill='%23f4735f'/%3E%3Cpath d='M11 11a5 5 0 0 1 10 0z' fill='%23f4735f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="A small lighthouse island at night"></canvas>
+
+<div id="hud" hidden>
+  <div id="goal"><svg id="way" viewBox="0 0 24 24" hidden aria-label="Way home"><path d="M12 3l7 17-7-4-7 4z"/></svg><div><b id="job"></b><p id="todo"></p><span id="dots"></span></div></div>
+  <p id="toast" role="status"></p>
+  <p id="hint"></p>
+  <div id="stick" hidden><i></i></div>
+</div>
+
+<section id="page" class="card" hidden>
+  <p class="small" id="chapter"></p>
+  <h2 id="who"></h2>
+  <p class="tale" id="tale"></p>
+  <p class="role" id="role"></p>
+  <button class="big" id="ok"></button>
+</section>
+
+<main id="menu" hidden>
+  <section id="home">
+    <h1>The Little<br>Lighthouse</h1>
+    <p class="lead">One turns the light. One steers the boat. Someone is waiting out there.</p>
+    <button class="big" id="friend">Play with a friend</button>
+    <button class="big plain" id="solo">Play alone</button>
+    <form id="enter"><label for="code">Got a code?</label><input id="code" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234"><button>Join</button></form>
+    <p class="note" id="homeline" role="status"></p>
+  </section>
+  <section id="invite" class="card" hidden>
+    <h2>Send this to your friend</h2>
+    <p>They open it on their own phone, wherever they are. You start as soon as they are here.</p>
+    <div id="qr" aria-label="QR code with the game link"></div>
+    <p class="code" id="mycode"></p>
+    <button class="big" id="share">Send the link</button>
+    <button class="big plain" id="copy">Copy the link</button>
+    <p class="note" id="line" role="status"></p>
+    <button class="text back">Back</button>
+  </section>
+  <section id="join" class="card" hidden>
+    <h2>Your friend is at the lighthouse</h2>
+    <p>One of you turns the light, the other steers the boat. After every rescue you swap.</p>
+    <button class="big" id="accept">Come along</button>
+    <p class="note" id="joinline" role="status"></p>
+    <button class="text back">Not now</button>
+  </section>
+</main>
+
+<div id="pause" hidden><div class="card"><h2 id="why"></h2><p id="whymore"></p><button class="big plain" id="leave">Leave the game</button></div></div>
+<div id="corner"><button id="quit" class="round" aria-label="Leave the game" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+<button id="sound" class="round" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path class="on" d="M16 9q3 3 0 6M18.500 6.500q5.500 5.500 0 11"/><path class="off" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button></div>
+<div id="veil"></div>
+<div id="load"><b>The Little Lighthouse</b><span>Lighting the lamp</span></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
